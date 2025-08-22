@@ -3,7 +3,7 @@ Flowise でのフロー作成手順（LM Studio 連携）
 
 目的
 ----
-`/workflows/lmstudio-chatbot.json`（n8n）と同等の処理を Flowise で構成します。
+LM Studio を OpenAI 互換 API として利用し、Flowise でチャット処理を構成します。
 
 前提
 ----
@@ -36,7 +36,7 @@ Flowise でのフロー作成手順（LM Studio 連携）
 - OpenAI Base Path: `http://host.docker.internal:1234/v1`
 - OpenAI API Key: 空不可の場合は `lm-studio` など任意文字
 - Model: LM Studio でロード中のモデル名（例: `local-model`）
-- Temperature / Max Tokens 等: n8n と同等に設定（例: 0.7 / 512）
+- Temperature / Max Tokens 等: 要件に合わせて設定（例: 0.7 / 512）
 - Prompt Template を LLM ノードの入力に接続
 
 6) 出力
@@ -64,9 +64,4 @@ curl -X POST \
   - フロー側の LLM ノードに固定値として設定するか
   - `overrideConfig` でリクエスト毎に上書き可能です（UI の「Settings」→ 「Expose Config」参照）。
 
-既存エンドポイント互換（任意）
----------------------------
-- もしクライアントを変更せず `POST /webhook/lmstudio-chatbot` を維持する場合は、
-  - リバースプロキシで `/webhook/lmstudio-chatbot` → `/api/v1/prediction/{chatflowId}` へリライト
-  - もしくは小さなゲートウェイ（Node/Express）を用意
-
+ 
