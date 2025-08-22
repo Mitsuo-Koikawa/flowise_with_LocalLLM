@@ -1,0 +1,18 @@
+[Unit]
+Description=Auto-update Flowise repo and containers
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/default/flowise
+Environment=WORKDIR=/opt/flowise
+User=flowise
+Group=docker
+ExecStart=/bin/sh -lc 'cd "$WORKDIR" && ./scripts/update_flowise.sh'
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+[Install]
+WantedBy=multi-user.target

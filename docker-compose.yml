@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  flowise:
+    image: flowiseai/flowise:latest
+    container_name: flowise
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Optional basic auth for the Flowise UI/API
+      - FLOWISE_USERNAME=${FLOWISE_USERNAME}
+      - FLOWISE_PASSWORD=${FLOWISE_PASSWORD}
+      # Persist DB/files inside the mounted volume
+      - DATABASE_PATH=/root/.flowise
+      - FLOWISE_FILE_STORAGE_PATH=/root/.flowise/storage
+    volumes:
+      - flowise_data:/root/.flowise
+    # Allow container to reach host services (LM Studio on :1234)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["sh", "-c", "sleep 2; flowise start"]
+
+volumes:
+  flowise_data:
+    driver: local
+

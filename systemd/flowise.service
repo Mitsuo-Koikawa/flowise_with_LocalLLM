@@ -1,0 +1,23 @@
+[Unit]
+Description=Flowise via Docker Compose
+Wants=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=simple
+# Configurable environment (set in /etc/default/flowise)
+EnvironmentFile=/etc/default/flowise
+# Default WORKDIR if env file missing
+Environment=WORKDIR=/opt/flowise
+# Run as dedicated user; allow Docker access via docker group
+User=flowise
+Group=docker
+# Run docker compose in foreground for systemd supervision
+ExecStart=/bin/sh -lc 'cd "$WORKDIR" && /usr/bin/docker compose up'
+ExecStop=/bin/sh -lc 'cd "$WORKDIR" && /usr/bin/docker compose down'
+Restart=always
+RestartSec=5s
+TimeoutStopSec=60s
+
+[Install]
+WantedBy=multi-user.target

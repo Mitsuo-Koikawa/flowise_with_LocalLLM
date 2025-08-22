@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic auto-update for Flowise
+
+[Timer]
+OnUnitActiveSec=5m
+OnBootSec=2m
+Unit=flowise-auto-update.service
+
+[Install]
+WantedBy=timers.target
+
