@@ -1,0 +1,16 @@
+[Unit]
+Description=Kansabako User Admin (HTPasswd Manager)
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/kansabako-auth/useradmin.env
+ExecStart=/usr/bin/python3 /opt/kansabako-useradmin/app.py
+Restart=on-failure
+RestartSec=2s
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target
+

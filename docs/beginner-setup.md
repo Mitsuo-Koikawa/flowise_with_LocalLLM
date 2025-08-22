@@ -97,3 +97,15 @@ sudo systemctl restart flowise
 ----
 - `host.docker.internal` はコンテナからホストの LM Studio に繋ぐための特別な名前です。`docker-compose.yml` に設定済みです。
 - 詳細な運用やトラブルシュートは `docs/systemd-and-auto-update.md` を参照してください。
+
+補足（80番公開とユーザー認証）
+---------------------------
+- 社内から `http://kansabako.local/` でアクセスしたい場合は、ホスト上に Nginx を導入し 80→3000 のリバースプロキシと Basic 認証を設定します。
+- 手順（root 権限）:
+  1) `sudo apt-get install -y nginx python3`
+  2) `sudo bash scripts/install_nginx_and_auth.sh`
+  3) 管理者作成: `sudo python3 /opt/kansabako-useradmin/app.py --add-admin admin <password>`
+- 以後:
+  - 一般ユーザー: `http://kansabako.local/`（Basic 認証）
+  - 管理 UI: `http://kansabako.local/admin/`（管理者のみ）
+  - マニュアル: 管理ページの「システム管理者向けマニュアル」か `docs/sysadmin.md`

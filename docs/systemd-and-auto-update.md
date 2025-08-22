@@ -93,3 +93,10 @@ sudo ./scripts/install_systemd.sh -d /opt/flowise -u flowise -b main -R git@gith
 - `flowise` サービスが即終了する: `docker compose` が見つからない → `/usr/bin/docker compose` のパス確認
 - LM Studio に接続不可: `OpenAI Base Path` が `http://host.docker.internal:1234/v1` になっているか確認
 - 自動更新されない: `journalctl -u flowise-auto-update -r` で実行ログ確認、SSH 認証やブランチ設定を見直し
+
+Nginx（80番公開）との併用
+----------------------
+- `docs/sysadmin.md` の手順でホスト側に Nginx を導入すると、`http://kansabako.local/` でポート番号なしアクセスと Basic 認証が使えます。
+- 反映手順の目安:
+  - 設定変更後の再読み込み: `sudo systemctl reload nginx`
+  - 管理 UI（/admin/）の再起動: `sudo systemctl restart kansabako-useradmin`

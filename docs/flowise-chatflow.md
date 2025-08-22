@@ -7,7 +7,7 @@ LM Studio を OpenAI 互換 API として利用し、Flowise でチャット処�
 
 前提
 ----
-- Flowise が起動済み（UI: `http://<サーバーIP>:3000`）
+- Flowise が起動済み（UI: `http://<サーバーIP>:3000` または Nginx 経由で `http://kansabako.local/`）
 - LM Studio の OpenAI 互換サーバー: `http://<ホストIP>:1234/v1`（Docker からは `http://host.docker.internal:1234/v1`）
 
 作成ステップ
