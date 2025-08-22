@@ -22,12 +22,12 @@
 - Windows などホスト OS で LM Studio を起動し、モデルをロードします。
 - 「OpenAI 互換サーバー」を有効にし、URL を確認（例: `http://localhost:1234/v1`）。
 
-3. リポジトリをクローン
+3. リポジトリをクローン（flowise_with_LocalLLM を参照元に）
 --------------------
 ```
 sudo mkdir -p /opt/flowise
 sudo chown -R $USER:$USER /opt/flowise
-git clone <あなたのPrivateリポジトリ(SSH)> /opt/flowise
+git clone git@github.com:Mitsuo-Koikawa/flowise_with_LocalLLM.git /opt/flowise
 cd /opt/flowise
 ```
 
@@ -43,17 +43,17 @@ cp .env.example .env
 - GitHub の Private リポジトリから自動で pull するための鍵を作ります。
 ```
 # (A) キー作成のみ（手動登録する場合）
-./scripts/setup_deploy_key.sh -o <ORGまたはユーザー> -r <REPO>
+./scripts/setup_deploy_key.sh -o Mitsuo-Koikawa -r flowise_with_LocalLLM
 
 # (B) キー作成＋APIで自動登録（リポジトリ管理権限のトークンが必要）
-./scripts/setup_deploy_key.sh -o <ORG> -r <REPO> -t <GitHubトークン> -n "<サーバー名など>"
+./scripts/setup_deploy_key.sh -o Mitsuo-Koikawa -r flowise_with_LocalLLM -t <GitHubトークン> -n "<サーバー名など>"
 ```
 - うまくいかない場合は、GitHub のリポジトリ画面 → Settings → Deploy keys から公開鍵を貼り付けて登録してください（Read-onlyでOK）。
 
 6. systemd に登録（自動起動＋自動更新）
 -------------------------------
 ```
-sudo ./scripts/install_systemd.sh -d /opt/flowise -u flowise -b main
+sudo ./scripts/install_systemd.sh -d /opt/flowise -u flowise -b main -R git@github.com:Mitsuo-Koikawa/flowise_with_LocalLLM.git
 ```
 - これで以下が有効になります:
   - `flowise.service`: Flowise を起動/停止
@@ -97,4 +97,3 @@ sudo systemctl restart flowise
 ----
 - `host.docker.internal` はコンテナからホストの LM Studio に繋ぐための特別な名前です。`docker-compose.yml` に設定済みです。
 - 詳細な運用やトラブルシュートは `docs/systemd-and-auto-update.md` を参照してください。
-

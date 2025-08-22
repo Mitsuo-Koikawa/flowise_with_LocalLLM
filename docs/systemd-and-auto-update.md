@@ -25,7 +25,7 @@ Flowise の systemd サービス化と自動更新
 ```
 sudo mkdir -p /opt/flowise
 sudo chown -R $USER:$USER /opt/flowise
-git clone git@github.com:<YOUR_ORG>/<YOUR_PRIVATE_REPO>.git /opt/flowise
+git clone git@github.com:Mitsuo-Koikawa/flowise_with_LocalLLM.git /opt/flowise
 cd /opt/flowise
 ```
 
@@ -38,14 +38,14 @@ cp .env.example .env
 3) Deploy Key を作成（自動更新用、推奨）
 ```
 # キー作成＋API自動登録（トークンがあれば）
-./scripts/setup_deploy_key.sh -o <ORGまたはユーザー> -r <REPO> -t <GitHubトークン> -n "<サーバー名>"
+./scripts/setup_deploy_key.sh -o Mitsuo-Koikawa -r flowise_with_LocalLLM -t <GitHubトークン> -n "<サーバー名>"
 # またはキー作成のみ（公開鍵をGitHubに手動登録）
-./scripts/setup_deploy_key.sh -o <ORG> -r <REPO>
+./scripts/setup_deploy_key.sh -o Mitsuo-Koikawa -r flowise_with_LocalLLM
 ```
 
-4) systemd ユニットのインストール
+4) systemd ユニットのインストール（まだクローンしていない場合は -R を指定）
 ```
-sudo ./scripts/install_systemd.sh -d /opt/flowise -u flowise -b main
+sudo ./scripts/install_systemd.sh -d /opt/flowise -u flowise -b main -R git@github.com:Mitsuo-Koikawa/flowise_with_LocalLLM.git
 ```
 
 これにより:
@@ -70,9 +70,9 @@ sudo ./scripts/install_systemd.sh -d /opt/flowise -u flowise -b main
   3. 差分があれば `git reset --hard origin/<BRANCH>` で同期
   4. `docker compose pull`（必要に応じて）と `docker compose up -d` で反映
 
-Private リポジトリの認証
+リポジトリの認証（SSH）
 ---------------------
-- 各サーバーに Deploy Key を配置し、`/opt/flowise` の `.git/config` を `git@github.com:<ORG>/<REPO>.git` に設定
+- 各サーバーに Deploy Key を配置し、`/opt/flowise` の `.git/config` を `git@github.com:Mitsuo-Koikawa/flowise_with_LocalLLM.git` に設定
 - 例: `sudo -u flowise ssh-keygen -t ed25519 -f /home/flowise/.ssh/id_ed25519 -N ''`
 - GitHub の該当リポジトリ Settings → Deploy keys に公開鍵を登録（Allow write off）
 - `sudo -u flowise ssh -T git@github.com` で疎通確認（初回は known_hosts 登録）
